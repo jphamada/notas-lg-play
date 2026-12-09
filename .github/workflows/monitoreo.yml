@@ -2,10 +2,14 @@ name: Monitoreo YouTube
 
 on:
   schedule:
-    # Lunes a viernes de 7:00 a 15:30 hs Argentina (10:00 a 18:30 UTC) cada 30 min
-    - cron: '0,30 10-18 * * 1-5'
+    # Lunes a viernes de 10:13 a 15:43 hs Argentina (13:13 a 18:43 UTC) cada 30 min, en minutos fuera de pico
+    - cron: '13,43 13-18 * * 1-5'
   # Permite ejecutarlo manualmente en cualquier momento desde GitHub
   workflow_dispatch:
+
+concurrency:
+  group: monitoreo-youtube
+  cancel-in-progress: false
 
 permissions:
   contents: write
